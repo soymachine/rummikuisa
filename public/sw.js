@@ -1,6 +1,6 @@
 // Service worker: permite instalar la app y abrirla sin conexión.
 // Las partidas las sincroniza Firestore por su cuenta; aquí solo se guardan los ficheros de la web.
-const CACHE = 'rummikuisa-v1';
+const CACHE = 'rummikuisa-v2';
 const SHELL = [
   '/', '/index.html', '/firebase-config.js', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
