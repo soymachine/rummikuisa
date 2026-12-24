@@ -2,7 +2,7 @@
 
 Web: **https://rummikub-marcador.web.app**
 
-Página para apuntar las partidas de Rummikub de cada día y quién las gana (María, Xusé u otro jugador),
+Página para apuntar las partidas de Rummikub de cada día y quién las gana (Luisa, Jose María u otro jugador),
 y una cuenta atrás por turnos.
 
 ## Marcador

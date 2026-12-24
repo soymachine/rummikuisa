@@ -20,8 +20,8 @@
     --ink: #2b2620;
     --muted: #7a7065;
     --line: #e4dccd;
-    --maria: #c8323c;
-    --chuse: #1f5fa8;
+    --luisa: #c8323c;
+    --josemaria: #1f5fa8;
     --otro: #2f8a4c;
     --amber: #d68a00;
   }
@@ -64,7 +64,7 @@
   .view.on { display: block; }
 
   .status { font-size: .85rem; color: var(--muted); margin: -8px 0 14px; }
-  .status.err { color: var(--maria); }
+  .status.err { color: var(--luisa); }
 
   .winners { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
   .tile {
@@ -82,8 +82,8 @@
   .tile:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
   .tile:disabled { opacity: .5; cursor: wait; }
   .tile small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; margin-top: 4px; }
-  .t-maria { background: var(--maria); }
-  .t-chuse { background: var(--chuse); }
+  .t-luisa { background: var(--luisa); }
+  .t-josemaria { background: var(--josemaria); }
   .t-otro  { background: var(--otro); }
   #otroBox { display: none; margin-top: 12px; }
   #otroBox.show { display: flex; }
@@ -106,7 +106,7 @@
   }
   .score .n { font-size: 1.8rem; font-weight: 800; }
   .score .who { font-size: .85rem; color: var(--muted); }
-  .n.maria { color: var(--maria); } .n.chuse { color: var(--chuse); } .n.otro { color: var(--otro); }
+  .n.luisa { color: var(--luisa); } .n.josemaria { color: var(--josemaria); } .n.otro { color: var(--otro); }
   ul.games { list-style: none; padding: 0; margin: 12px 0 0; }
   ul.games li {
     display: flex; align-items: center; gap: 10px;
@@ -116,7 +116,7 @@
   .grow { flex: 1; }
   .time { color: var(--muted); font-size: .85rem; }
   .del { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
-  .del:hover { color: var(--maria); }
+  .del:hover { color: var(--luisa); }
   .empty { color: var(--muted); font-style: italic; margin: 10px 0 0; }
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }
   th, td { padding: 7px 4px; text-align: center; border-top: 1px solid var(--line); }
@@ -176,7 +176,7 @@
 <body>
 <main>
   <h1>🎲 Rummikub</h1>
-  <p class="sub">Marcador de partidas de la María y el Xusé</p>
+  <p class="sub">Marcador de partidas de la Luisa y el Jose María</p>
 
   <div class="install" id="install">
     <img src="/icons/icon-192.png" alt="">
@@ -202,8 +202,8 @@
       </div>
       <h2 style="margin-top:14px">¿Quién ha ganado esta partida?</h2>
       <div class="winners">
-        <button class="tile t-maria" data-w="María">María<small>+1 partida</small></button>
-        <button class="tile t-chuse" data-w="Xusé">Xusé<small>+1 partida</small></button>
+        <button class="tile t-luisa" data-w="Luisa">Luisa<small>+1 partida</small></button>
+        <button class="tile t-josemaria" data-w="Jose María">Jose María<small>+1 partida</small></button>
         <button class="tile t-otro" id="otroBtn">Otro<small>+1 partida</small></button>
       </div>
       <div id="otroBox" class="row">
@@ -320,7 +320,7 @@ document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('cl
 }));
 
 /* ---------------- Marcador (Firestore) ---------------- */
-const COLORS = { 'María': 'var(--maria)', 'Xusé': 'var(--chuse)' };
+const COLORS = { 'Luisa': 'var(--luisa)', 'Jose María': 'var(--josemaria)' };
 const statusEl = document.getElementById('status');
 let games = [];
 
@@ -334,7 +334,7 @@ const col = collection(db, 'partidas');
 onSnapshot(col, { includeMetadataChanges: true }, snap => {
   games = snap.docs.map(d => {
     const v = d.data();
-    return { id: d.id, day: v.day, winner: v.winner === 'Chusé' ? 'Xusé' : v.winner, at: v.at ? v.at.toDate() : new Date() };
+    return { id: d.id, day: v.day, winner: v.winner, at: v.at ? v.at.toDate() : new Date() };
   });
   statusEl.textContent = snap.metadata.fromCache
     ? (navigator.onLine ? 'Conectando con la base de datos…' : 'Sin conexión · lo que apuntes se guardará al volver la conexión')
@@ -358,19 +358,19 @@ function fmtShort(s) {
   const [y, m, d] = s.split('-').map(Number);
   return new Date(y, m-1, d).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 }
-const cat = w => (w === 'María' || w === 'Xusé') ? w : 'Otros';
+const cat = w => (w === 'Luisa' || w === 'Jose María') ? w : 'Otros';
 const color = w => COLORS[w] || 'var(--otro)';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function count(list) {
-  const c = { 'María': 0, 'Xusé': 0, 'Otros': 0 };
+  const c = { 'Luisa': 0, 'Jose María': 0, 'Otros': 0 };
   list.forEach(g => c[cat(g.winner)]++);
   return c;
 }
 function scoreHTML(c) {
   return `
-    <div><div class="n maria">${c['María']}</div><div class="who">María</div></div>
-    <div><div class="n chuse">${c['Xusé']}</div><div class="who">Xusé</div></div>
+    <div><div class="n luisa">${c['Luisa']}</div><div class="who">Luisa</div></div>
+    <div><div class="n josemaria">${c['Jose María']}</div><div class="who">Jose María</div></div>
     <div><div class="n otro">${c['Otros']}</div><div class="who">Otros</div></div>`;
 }
 
@@ -409,8 +409,8 @@ function render() {
   document.getElementById('totalScore').innerHTML = scoreHTML(tc);
   const tot = games.length || 1;
   document.getElementById('totalBar').innerHTML = games.length ? `
-    <span style="width:${tc['María']/tot*100}%;background:var(--maria)"></span>
-    <span style="width:${tc['Xusé']/tot*100}%;background:var(--chuse)"></span>
+    <span style="width:${tc['Luisa']/tot*100}%;background:var(--luisa)"></span>
+    <span style="width:${tc['Jose María']/tot*100}%;background:var(--josemaria)"></span>
     <span style="width:${tc['Otros']/tot*100}%;background:var(--otro)"></span>` : '';
 
   const byDay = {};
@@ -418,11 +418,11 @@ function render() {
   const days = Object.keys(byDay).sort().reverse();
   document.getElementById('history').innerHTML = days.length ? `
     <table>
-      <tr><th>Día</th><th>María</th><th>Xusé</th><th>Otros</th><th>Total</th></tr>
+      <tr><th>Día</th><th>Luisa</th><th>Jose María</th><th>Otros</th><th>Total</th></tr>
       ${days.map(d => {
         const c = count(byDay[d]);
         return `<tr class="click" data-day="${d}">
-          <td>${fmtShort(d)}</td><td>${c['María']}</td><td>${c['Xusé']}</td><td>${c['Otros']}</td><td><strong>${byDay[d].length}</strong></td>
+          <td>${fmtShort(d)}</td><td>${c['Luisa']}</td><td>${c['Jose María']}</td><td>${c['Otros']}</td><td><strong>${byDay[d].length}</strong></td>
         </tr>`;
       }).join('')}
     </table>` : '<p class="empty">Sin partidas registradas.</p>';
@@ -463,11 +463,11 @@ render();
 
 /* ---------------- Cuenta atrás ---------------- */
 const PALETTE = ['#c8323c', '#1f5fa8', '#2f8a4c', '#d68a00', '#7b3fa0', '#11838a'];
-const DEFAULT_NAMES = ['María', 'Xusé', 'Jugador 3', 'Jugador 4', 'Jugador 5', 'Jugador 6'];
+const DEFAULT_NAMES = ['Luisa', 'Jose María', 'Jugador 3', 'Jugador 4', 'Jugador 5', 'Jugador 6'];
 const TKEY = 'rummikub-reloj-v1';
 
 const saved = JSON.parse(localStorage.getItem(TKEY) || 'null') || {};
-let names = Array.isArray(saved.names) ? saved.names.map(n => n === 'Chusé' ? 'Xusé' : n) : DEFAULT_NAMES.slice(0, 2);
+let names = Array.isArray(saved.names) ? saved.names : DEFAULT_NAMES.slice(0, 2);
 let turnSecs = saved.secs || 60;
 let colors = Array.isArray(saved.colors) && saved.colors.length === names.length
   ? saved.colors : names.map((_, i) => PALETTE[i]);
