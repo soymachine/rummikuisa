@@ -1,6 +1,6 @@
 # El Rummikub · Marcador
 
-Web: **https://rummikub-marcador.web.app**
+Web: **https://rummikuisa.web.app**
 
 Página para apuntar las partidas de Rummikub de cada día y quién las gana (Luisa, Jose María u otro jugador),
 y una cuenta atrás por turnos.
@@ -19,6 +19,6 @@ y una cuenta atrás por turnos.
 ## Estructura
 - `public/` — la web (`index.html`, `firebase-config.js` y `fonts/`, tipografías con licencia SIL OFL 1.1).
 - `firestore.rules` — reglas de seguridad de la base de datos.
-- `firebase.json`, `.firebaserc` — configuración de Firebase (proyecto `rummikub-marcador`).
+- `firebase.json`, `.firebaserc` — configuración de Firebase (proyecto `rummikuisa`).
 
 Para publicar cambios: `firebase deploy --only hosting,firestore`.
