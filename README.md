@@ -1,4 +1,4 @@
-# Rummikub · Marcador
+# El Rummikub · Marcador
 
 Web: **https://rummikub-marcador.web.app**
 
@@ -7,7 +7,8 @@ y una cuenta atrás por turnos.
 
 ## Marcador
 - Elige el día (por defecto, hoy) y pulsa el botón del ganador de cada partida. Con «Otro» puedes escribir el nombre.
-- Marcador del día, total general e historial por días (pulsa un día para verlo).
+- Portada de periódico con un titular que se escribe solo según el resultado del día.
+- Partidas del día, total general e historial por días (pulsa un día para verlo).
 - Los datos se guardan en Firebase (Cloud Firestore, colección `partidas`): todo el que abra la web ve lo mismo
   y se actualiza en tiempo real.
 
@@ -16,7 +17,7 @@ y una cuenta atrás por turnos.
 - Al llegar a 0 suena un aviso y pasa automáticamente al siguiente jugador. «Siguiente» salta de turno a mano.
 
 ## Estructura
-- `public/` — la web (`index.html` y `firebase-config.js`).
+- `public/` — la web (`index.html`, `firebase-config.js` y `fonts/`, tipografías con licencia SIL OFL 1.1).
 - `firestore.rules` — reglas de seguridad de la base de datos.
 - `firebase.json`, `.firebaserc` — configuración de Firebase (proyecto `rummikub-marcador`).
 

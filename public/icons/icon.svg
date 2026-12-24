@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#2b2620"/>
-  <g transform="translate(256 256) scale(1) translate(-256 -256)">
-    <rect x="136" y="76" width="240" height="340" rx="34" fill="#c9bfae"/>
-    <rect x="136" y="66" width="240" height="340" rx="34" fill="#fffdf8"/>
-    <text x="256" y="300" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="230" fill="#c8323c">R</text>
-    <circle cx="206" cy="358" r="16" fill="#1f5fa8"/>
-    <circle cx="256" cy="358" r="16" fill="#d68a00"/>
-    <circle cx="306" cy="358" r="16" fill="#2f8a4c"/>
-  </g>
+  <rect width="512" height="512" fill="#a81e16"/>
+  <rect x="136" y="86" width="250" height="344" fill="#1a1714"/>
+  <rect x="144" y="94" width="220" height="318" fill="#efe6d3"/>
+  <path fill="#1a1714" transform="translate(154.47 332.12) scale(0.1330 -0.1330)" d="M36 220Q311 475 311 816Q311 1011 217 1244Q156 1270 50 1270Q46 1270 42 1270L375 1535Q532 1435 584 1277L772 1535Q1155 1336 1389 1216Q1120 1074 1024 1022Q1097 857 1166.5 691.5Q1236 526 1319 367Q1360 287 1461 267Q1375 207 1288.5 148.5Q1202 90 1116 31Q932 494 706 932Q776 977 846.0 1023.5Q916 1070 987 1116Q854 1192 700 1285L605 1155Q606 1139 606 1123Q606 831 329 391L595 301Q618 293 656.0 293.0Q694 293 757 310L516 31Z"/>
+  <circle cx="254" cy="368" r="17" fill="none" stroke="#a81e16" stroke-width="9"/>
 </svg>
